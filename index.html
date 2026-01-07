@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sodhari 🤍</title>
+
+<style>
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* Body */
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg, #000000, #081a3a, #7a0000);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* Falling hearts & flowers */
+.fall{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{ transform:translateY(120vh) rotate(360deg);}
+}
+
+/* Container */
+.container{
+  max-width:900px;
+  margin:0 auto;
+  padding:40px 20px;
+}
+
+/* Section Cards */
+.section{
+  background: rgba(0,0,0,0.5);
+  border-radius:25px;
+  padding:30px 20px;
+  margin-bottom:50px;
+  text-align:center;
+  display:none;
+  box-shadow:0 0 20px rgba(0,0,255,0.3),0 0 20px rgba(255,0,0,0.3);
+  transition: all 0.8s ease;
+}
+
+/* Neon headings */
+h1,h2{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:2rem;
+  text-shadow: 0 0 10px #00f,0 0 15px red;
+}
+
+/* Typewriter */
+#type{
+  font-size:1.3rem;
+  line-height:1.8;
+  min-height:120px;
+}
+
+/* Poem */
+.poem{
+  font-size:1.1rem;
+  line-height:2;
+  opacity:0;
+  animation:fadeIn 2s forwards;
+  animation-delay:0.5s;
+}
+@keyframes fadeIn{
+  to{ opacity:1;}
+}
+
+/* Gift */
+.gift-box{
+  font-size:90px;
+  margin:20px auto;
+  cursor:pointer;
+  transition: transform 1s;
+}
+.gift-box.open{
+  transform: rotateX(180deg) scale(1.2);
+}
+
+.btn{
+  display:block;
+  margin:20px auto;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background: linear-gradient(135deg,#00f,#f00);
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* Hidden Text */
+.hidden{
+  display:none;
+  font-size:1.2rem;
+  margin-top:15px;
+}
+
+/* Feel Buttons */
+.feels{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.feels button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:#111;
+  color:white;
+  box-shadow:0 0 10px #00f;
+  transition:0.3s;
+}
+.feels button:hover{
+  box-shadow:0 0 15px #f00,0 0 20px #00f;
+}
+
+/* Message & Final */
+.message{
+  display:none;
+  margin-top:25px;
+  line-height:1.8;
+}
+.final{
+  font-size:1.6rem;
+  text-align:center;
+  text-shadow:0 0 15px pink;
+  margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+// Falling hearts & flowers
+const icons=["❤️","💖","🌸","🌺","💙"];
+for(let i=0;i<30;i++){
+  let e=document.createElement("div");
+  e.className="fall";
+  e.innerText=icons[Math.floor(Math.random()*icons.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=5+Math.random()*5+"s";
+  document.body.appendChild(e);
+}
+</script>
+
+<div class="container">
+
+<!-- Typewriter Section -->
+<div class="section" id="section1" style="display:block">
+  <div id="type"></div>
+</div>
+
+<!-- Poem Section -->
+<div class="section" id="section2">
+  <h2>Our Bond 🤍</h2>
+  <div class="poem">
+    Hey sis,<br>
+    I know we are not from the same mother,<br>
+    but I feel you as my own family.<br><br>
+    We are not under the same roof,<br>
+    yet you live in my heart every day.<br>
+    Distance never made you far,<br>
+    it only taught me how precious you are.<br><br>
+    No matter what happens,<br>
+    I am always there for you.
+  </div>
+</div>
+
+<!-- Gift Section -->
+<div class="section" id="section3">
+  <h2>A Small Gift 🎁</h2>
+  <div class="gift-box" id="gift" onclick="openGift()">🎁</div>
+  <div class="hidden" id="giftText">
+    You have me…<br>
+    then why do you need a gift? 🤍
+  </div>
+</div>
+
+<!-- Feel Section -->
+<div class="section" id="section4">
+  <h2>Open This When You Feel…</h2>
+  <div class="feels">
+    <button onclick="showMsg()">Sad</button>
+    <button onclick="showMsg()">Fear</button>
+    <button onclick="showMsg()">Lonely</button>
+  </div>
+  <div class="message" id="msg">
+    Hey… hey… calm down 🤍<br>
+    Don’t worry, I am always there for you.<br>
+    You can share anything with me.<br>
+    I don’t know whether I always make you happy or not,<br>
+    but I will always support you whenever you feel low.
+    <br><br>
+    <button class="btn" onclick="finalMsg()">Generate</button>
+  </div>
+  <div class="hidden final" id="final">
+    Happy Birthday Sodhari 🎂💖✨<br><br>
+    with lots of love<br>
+    #your sodhara 🤍
+  </div>
+</div>
+
+</div>
+
+<script>
+// Typewriter
+const text="Hey Sodhari, my cutie...\nThis is not only a website,\nit’s my letter to you 🤍";
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("type").innerHTML += text.charAt(i)=="\n"? "<br>":text.charAt(i);
+    i++;
+    setTimeout(typeWriter,70);
+  }else{
+    // Show next sections sequentially
+    setTimeout(()=>document.getElementById("section2").style.display="block",800);
+    setTimeout(()=>document.getElementById("section3").style.display="block",1600);
+  }
+}
+typeWriter();
+
+// Gift opening
+function openGift(){
+  document.getElementById("gift").classList.add("open");
+  document.getElementById("giftText").style.display="block";
+  setTimeout(()=>document.getElementById("section4").style.display="block",1000);
+}
+
+// Feel section
+function showMsg(){
+  document.getElementById("msg").style.display="block";
+}
+
+// Final message
+function finalMsg(){
+  document.getElementById("final").style.display="block";
+}
+</script>
+
+</body>
+</html>
